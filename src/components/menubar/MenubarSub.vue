@@ -14,7 +14,7 @@ const forwarded = useForwardPropsEmits(props, emits)
 </script>
 
 <template>
-  <MenubarSub v-bind="forwarded">
-    <slot />
+  <MenubarSub v-slot="slotProps" data-slot="menubar-sub" v-bind="forwarded">
+    <slot v-bind="slotProps" />
   </MenubarSub>
 </template>

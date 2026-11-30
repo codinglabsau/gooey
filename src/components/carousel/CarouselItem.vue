@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import type { WithClassAsProps } from "./interface"
 import { cn } from "@/lib/utils"
 import { useCarousel } from "./useCarousel"
-import type { WithClassAsProps } from "./interface"
 
 const props = defineProps<WithClassAsProps>()
 
@@ -10,6 +10,7 @@ const { orientation } = useCarousel()
 
 <template>
   <div
+    data-slot="carousel-item"
     role="group"
     aria-roledescription="slide"
     :class="

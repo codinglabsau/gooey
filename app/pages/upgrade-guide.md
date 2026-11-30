@@ -8,6 +8,18 @@ shadcn-vue's registry is written for Tailwind v4, so Gooey now is too: upstream 
 
 Move your app to Tailwind v4 first: run `npx @tailwindcss/upgrade`, then follow the [theme setup](theme). Tailwind v4 needs Safari 16.4+, Chrome 111+ and Firefox 128+. Apps that have to stay on Tailwind v3 should stay on Gooey 2.x.
 
+## Components re-synced with shadcn-vue
+
+Every shadcn-vue sourced component (59 of them) was overwritten from the current registry, so they pick up upstream's `data-slot` attributes, Tailwind v4 utilities, focus rings and dark-mode styles. What you may notice:
+
+- **Badge** is a pill with no shadow, and its hover styles only apply when it renders as a link (`as="a"`). The `success` and `warning` variants are kept.
+- **Button** `size="xs"` is now 24px tall (was 28px), and there's a new `icon-xs` size.
+- **Textarea** grows with its content (`field-sizing-content`) and uses 16px text on small screens, so iOS no longer zooms in on focus.
+- **Calendar** takes a `layout` prop (`month-and-year`, `month-only`, `year-only`) for month and year dropdowns, built on the new `NativeSelect`.
+- **New exports:** `NativeSelect` (with `NativeSelectOption` and `NativeSelectOptGroup`), `CardAction`, `ComboboxItemIndicator`, `ComboboxViewport`, `PopoverAnchor`, `DialogOverlay` and `ResizablePanel`.
+
+Gooey's own changes to these components are kept: `Accord`, `Tip`, Avatar's `size` and `shape`, Badge's `success` and `warning`, AlertDialogAction's `variant`, Input's 1px focus ring, and the sidebar's cookie handling in sandboxed iframes.
+
 ## Chart components replaced
 
 `ChartCrosshair`, `ChartLegend`, `ChartSingleTooltip`, `ChartTooltip`, `defaultColors` and the `BaseChartProps` types came from shadcn-vue's earlier chart and have been replaced by its current one. You compose [Unovis](https://unovis.dev) components inside a `ChartContainer`, which themes them from a `ChartConfig`:

@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import type { RangeCalendarPrevProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
 import { ChevronLeft } from "@lucide/vue"
-import { RangeCalendarPrev, useForwardProps } from "reka-ui"
+import { reactiveOmit } from "@vueuse/core"
 import { cn } from "@/lib/utils"
+import { RangeCalendarPrev, useForwardProps } from "reka-ui"
 import { buttonVariants } from "@/components/button"
 
 const props = defineProps<RangeCalendarPrevProps & { class?: HTMLAttributes["class"] }>()
@@ -16,17 +16,19 @@ const forwardedProps = useForwardProps(delegatedProps)
 
 <template>
   <RangeCalendarPrev
+    data-slot="range-calendar-prev-button"
     :class="
       cn(
         buttonVariants({ variant: 'outline' }),
-        'h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100',
+        'absolute left-1',
+        'size-7 bg-transparent p-0 opacity-50 hover:opacity-100',
         props.class,
       )
     "
     v-bind="forwardedProps"
   >
     <slot>
-      <ChevronLeft class="h-4 w-4" />
+      <ChevronLeft class="size-4" />
     </slot>
   </RangeCalendarPrev>
 </template>

@@ -52,6 +52,7 @@ import {
   Label,
   LaravelPaginator,
   Menubar,
+  NativeSelect,
   Number,
   NumberField,
   Pagination,
@@ -369,6 +370,12 @@ const routes = [
         path: "/components/label",
         component: Label,
         meta: { layout: ComponentLayout, shadcn: true, title: "Label" },
+      },
+      {
+        name: "Native Select",
+        path: "/components/native-select",
+        component: NativeSelect,
+        meta: { layout: ComponentLayout, shadcn: true, title: "Native Select" },
       },
       {
         name: "Number",
