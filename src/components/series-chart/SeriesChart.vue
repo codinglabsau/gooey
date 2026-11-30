@@ -332,17 +332,17 @@ const legendSeries = computed(() => (props.series.length > 1 ? props.series : []
           <VisScatter
             :x="x"
             :y="yValue(item)"
-            :size="atLast(compact ? 5 : 7)"
+            :size="atLast(compact ? 4 : 7)"
             :color="colorOf(item)"
           />
 
           <VisScatter
             :x="x"
             :y="yEstimate(item)"
-            :size="atLast(compact ? 7 : 9)"
+            :size="atLast(compact ? 5.5 : 9)"
             color="hsl(var(--background))"
             :stroke-color="colorOf(item)"
-            :stroke-width="1.5"
+            :stroke-width="compact ? 1.25 : 1.5"
           />
         </template>
 
