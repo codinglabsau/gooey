@@ -37,6 +37,27 @@ describe("SeriesChart", () => {
       .and("contain.text", "Sales (estimate)")
   })
 
+  it("gives a stacked chart's totals in the tooltip", () => {
+    cy.get('[data-cy="stacked"]').scrollIntoView()
+
+    // Unovis renders the crosshair on the next animation frame, so move in steps as a pointer would
+    for (const share of [0.4, 0.7, 0.9]) {
+      cy.get('[data-cy="stacked"] [data-vis-xy-container] > svg', { timeout: 10000 })
+        .first()
+        .trigger("mousemove", { force: true, position: "center" })
+        .then(($svg) => {
+          const { width, height } = $svg[0].getBoundingClientRect()
+          cy.wrap($svg).trigger("mousemove", width * share, height * 0.6, { force: true })
+        })
+      cy.wait(100)
+    }
+
+    // the tooltip renders inside the chart, so the chart's own text carries it
+    cy.get('[data-cy="stacked"]', { timeout: 10000 })
+      .should("contain.text", "Total (so far)")
+      .and("contain.text", "Total (estimate)")
+  })
+
   it("draws a sparkline without axes or a legend", () => {
     cy.get('[data-cy="sparkline"] [data-vis-xy-container]', { timeout: 10000 }).should("exist")
     cy.get('[data-cy="sparkline"] [data-slot="series-chart-legend"]').should("not.exist")

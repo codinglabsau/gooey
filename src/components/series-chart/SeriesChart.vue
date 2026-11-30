@@ -90,6 +90,19 @@ const config = computed<ChartConfig>(() =>
   ),
 )
 
+// a stacked chart's tooltip also gives the stack's total, and the comparison total its dashed line draws
+const totalsConfig = computed<ChartConfig>(() => {
+  const muted = "hsl(var(--muted-foreground))"
+  const comparison = props.series.find((series) => series.dashed)
+
+  return {
+    total: { label: "Total", color: muted },
+    "total-so-far": { label: "Total (so far)", color: muted },
+    "total-estimate": { label: "Total (estimate)", color: fade(muted, 40) },
+    "previous-total": { label: "Previous total", color: comparison?.color ?? muted },
+  }
+})
+
 // series toggle from the legend; a differently shaped series set starts all visible
 const hidden = shallowRef<string[]>([])
 watch(
@@ -206,11 +219,33 @@ function tooltip(d: Row) {
       }
     }
 
+    if (props.variant === "stacked" && solid.value.length) {
+      const partial = d.i === last.value && solid.value.some(filling)
+      const total = solid.value.reduce((sum, series) => sum + (series.values[d.i] ?? 0), 0)
+
+      payload[partial ? "total-so-far" : "total"] = props.format(total, false)
+
+      if (partial) {
+        payload["total-estimate"] = props.format(
+          solid.value.reduce(
+            (sum, series) =>
+              sum + (filling(series) ? (series.projection as number) : (series.values[d.i] ?? 0)),
+            0,
+          ),
+          false,
+        )
+      }
+
+      if (comparisons.value.length) {
+        payload["previous-total"] = props.format(comparisonTotal(d), false)
+      }
+    }
+
     const el = document.createElement("div")
     render(
       h(ChartTooltipContent, {
         payload,
-        config: config.value,
+        config: { ...config.value, ...totalsConfig.value },
         x: d.i,
         // shadcn-vue's content butts a long label against its value
         class: "[&_.justify-between]:gap-4",
@@ -219,6 +254,8 @@ function tooltip(d: Row) {
       el,
     )
     tooltips.set(d.i, el.innerHTML)
+    // only the markup is kept, so the rendered tooltip is torn down as soon as it's read
+    render(null, el)
   }
 
   return tooltips.get(d.i) as string
