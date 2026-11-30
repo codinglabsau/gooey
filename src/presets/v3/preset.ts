@@ -20,6 +20,19 @@
  * @import '@codinglabsau/gooey/dist/presets/slate.css';
  */
 import animate from "tailwindcss-animate"
+import plugin from "tailwindcss/plugin"
+
+/**
+ * shadcn-vue's chart is written for Tailwind v4, whose `bg-(--var)` shorthand v3 can't read —
+ * its scanner doesn't even pick the class up — so the two the chart's indicators use are emitted
+ * as base rules instead.
+ */
+const v4VariableShorthands = plugin(({ addBase }) => {
+  addBase({
+    ".bg-\\(--color-bg\\)": { "background-color": "var(--color-bg)" },
+    ".border-\\(--color-border\\)": { "border-color": "var(--color-border)" },
+  })
+})
 
 export default {
   darkMode: ["class"],
@@ -86,6 +99,7 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        xs: "0.125rem",
       },
       keyframes: {
         "accordion-down": {
@@ -114,5 +128,5 @@ export default {
     },
   },
 
-  plugins: [animate],
+  plugins: [animate, v4VariableShorthands],
 }

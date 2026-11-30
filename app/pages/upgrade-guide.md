@@ -1,3 +1,40 @@
+# Upgrading to 3.0 from 2.x
+
+Version 3.0 moves the chart components to shadcn-vue's current chart, and adds `SeriesChart` on top of it.
+
+## Chart components replaced
+
+`ChartCrosshair`, `ChartLegend`, `ChartSingleTooltip`, `ChartTooltip`, `defaultColors` and the `BaseChartProps` types came from shadcn-vue's earlier chart and have been replaced by its current one. You compose [Unovis](https://unovis.dev) components inside a `ChartContainer`, which themes them from a `ChartConfig`:
+
+- `ChartCrosshair` and `ChartTooltip` are now Unovis' `VisCrosshair` and `VisTooltip`; render a tooltip with `componentToString(config, ChartTooltipContent)` as the crosshair's `template`.
+- `ChartLegend` is replaced by `ChartLegendContent`.
+- `defaultColors` is gone: give each series a `color` in the `ChartConfig` and use `var(--color-<key>)`.
+
+**Before (v2.x):**
+```vue
+<VisXYContainer :data="data">
+  <VisLine :x="x" :y="y" :color="defaultColors(1)[0]" />
+  <ChartCrosshair index="month" :items="legend" :colors="colors" />
+</VisXYContainer>
+<ChartLegend :items="legend" />
+```
+
+**After (v3.0):**
+```vue
+<ChartContainer :config="config" class="aspect-auto h-64" cursor>
+  <VisXYContainer :data="data">
+    <VisLine :x="x" :y="y" color="var(--color-desktop)" />
+    <ChartTooltip />
+    <ChartCrosshair :template="componentToString(config, ChartTooltipContent)" />
+  </VisXYContainer>
+  <ChartLegendContent />
+</ChartContainer>
+```
+
+For a series whose last value is still filling (today's sales, this month's sign-ups), `SeriesChart` draws the value so far and its estimate for you; see [Series Chart](/components/series-chart).
+
+**Tailwind v3:** the chart uses two Tailwind v4 shorthands that the v3 preset now provides, so keep `@codinglabsau/gooey/presets/v3` in your config.
+
 # Upgrading to 2.0 from 1.x
 
 Version 2.0 modernises Gooey with reka-ui migration, Tailwind CSS v4 support, and 23 new components. This guide covers all the breaking changes you'll need to address.
