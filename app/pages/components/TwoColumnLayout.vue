@@ -66,7 +66,7 @@ import {
 
           <li>Group labels auto-hide when collapsed</li>
 
-          <li>Tailwind v3 & v4 compatible CSS variables</li>
+          <li>Tailwind v4 CSS variables</li>
         </ul>
 
         <Button variant="outline" data-cy="collapsible-demo" as-child>
