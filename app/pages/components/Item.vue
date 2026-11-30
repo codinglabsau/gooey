@@ -8,7 +8,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@/components/item"
-import { User, Settings, Bell } from "lucide-vue-next"
+import { User, Settings, Bell } from "@lucide/vue"
 import { CodeBlock, ComponentHeading } from "@app/components"
 
 const code = `<script setup lang="ts">
@@ -20,7 +20,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from '@codinglabsau/gooey'
-import { User } from 'lucide-vue-next'
+import { User } from '@lucide/vue'
 <\/script>
 
 <template>

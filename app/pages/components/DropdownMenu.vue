@@ -3,7 +3,7 @@
 import {
   Cloud,
   CreditCard,
-  Github,
+  GitBranch,
   Keyboard,
   LifeBuoy,
   LogOut,
@@ -15,7 +15,7 @@ import {
   User,
   UserPlus,
   Users,
-} from "lucide-vue-next"
+} from "@lucide/vue"
 
 import { Button } from "@/components/button"
 import {
@@ -46,7 +46,7 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from '@codinglabsau/gooey'
-import { User, Settings, LogOut } from 'lucide-vue-next'
+import { User, Settings, LogOut } from '@lucide/vue'
 <\/script>
 
 <template>
@@ -176,7 +176,7 @@ import { User, Settings, LogOut } from 'lucide-vue-next'
           <DropdownMenuSeparator />
 
           <DropdownMenuItem>
-            <Github class="mr-2 h-4 w-4" />
+            <GitBranch class="mr-2 h-4 w-4" />
 
             <span>GitHub</span>
           </DropdownMenuItem>

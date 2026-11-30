@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import { useRoute } from "vue-router"
-import { ChevronRight } from "lucide-vue-next"
+import { ChevronRight } from "@lucide/vue"
 import type { NavigationGroup } from "@app/router/navigation"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/collapsible"
 

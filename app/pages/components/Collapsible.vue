@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* eslint-disable no-useless-escape */
-import { ChevronsUpDown } from "lucide-vue-next"
+import { ChevronsUpDown } from "@lucide/vue"
 import { ref } from "vue"
 
 import { Button } from "@/components/button"

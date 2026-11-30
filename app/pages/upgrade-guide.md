@@ -35,6 +35,31 @@ For a series whose last value is still filling (today's sales, this month's sign
 
 **Tailwind v3:** the chart uses two Tailwind v4 shorthands that the v3 preset now provides, so keep `@codinglabsau/gooey/presets/v3` in your config.
 
+## Icons: `lucide-vue-next` to `@lucide/vue`
+
+Lucide's Vue package is now `@lucide/vue` (`lucide-vue-next` is deprecated), and shadcn-vue's registry imports from it, so Gooey does too. Icon names are unchanged except that Lucide 1.x dropped brand icons (`Github`, `Twitter`, `Facebook`…).
+
+Gooey no longer depends on `lucide-vue-next`. If your app imports icons from it, install it yourself or, better, move to `@lucide/vue`:
+
+```diff
+- import { Check } from 'lucide-vue-next'
++ import { Check } from '@lucide/vue'
+```
+
+## Dependencies updated
+
+| Package | 2.x | 3.0 |
+| --- | --- | --- |
+| `@lucide/vue` (was `lucide-vue-next`) | 0.562 | 1.76 |
+| `@vueuse/core` | 14 | 15 |
+| `@tanstack/vue-table` | 8 | 9 |
+| `reka-ui` | 2.7 | 2.11 |
+| `@unovis/vue`, `@unovis/ts` | 1.6 | 1.8 |
+| `vue-input-otp` | 0.3 | 0.4 |
+| `tailwind-merge` | 3.4 | 3.7 |
+
+If your app uses `valueUpdater` with its own `@tanstack/vue-table`, move that to 9 as well.
+
 # Upgrading to 2.0 from 1.x
 
 Version 2.0 modernises Gooey with reka-ui migration, Tailwind CSS v4 support, and 23 new components. This guide covers all the breaking changes you'll need to address.

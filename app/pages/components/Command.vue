@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* eslint-disable no-useless-escape */
-import { Calculator, Calendar, CreditCard, Settings, Smile, User } from "lucide-vue-next"
+import { Calculator, Calendar, CreditCard, Settings, Smile, User } from "@lucide/vue"
 
 import {
   Command,
@@ -25,7 +25,7 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from '@codinglabsau/gooey'
-import { Calendar, Settings, User } from 'lucide-vue-next'
+import { Calendar, Settings, User } from '@lucide/vue'
 <\/script>
 
 <template>

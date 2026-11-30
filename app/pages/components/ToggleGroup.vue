@@ -2,7 +2,7 @@
 /* eslint-disable no-useless-escape */
 import { ref } from "vue"
 import { ToggleGroup, ToggleGroupItem } from "@/components/toggle-group"
-import { AlignLeft, AlignCenter, AlignRight, Bold, Italic, Underline } from "lucide-vue-next"
+import { AlignLeft, AlignCenter, AlignRight, Bold, Italic, Underline } from "@lucide/vue"
 import { CodeBlock, ComponentHeading } from "@app/components"
 
 const alignment = ref("center")
@@ -11,7 +11,7 @@ const formatting = ref<string[]>(["bold"])
 const code = `<script setup lang="ts">
 import { ref } from 'vue'
 import { ToggleGroup, ToggleGroupItem } from '@codinglabsau/gooey'
-import { AlignLeft, AlignCenter, AlignRight } from 'lucide-vue-next'
+import { AlignLeft, AlignCenter, AlignRight } from '@lucide/vue'
 
 const alignment = ref('center')
 <\/script>

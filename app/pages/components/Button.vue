@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* eslint-disable no-useless-escape */
-import { Loader2, Mail, ChevronRight } from "lucide-vue-next"
+import { Loader2, Mail, ChevronRight } from "@lucide/vue"
 import { Button } from "@/components/button"
 import { CodeBlock, ComponentHeading } from "@app/components"
 
@@ -30,7 +30,7 @@ import { Button } from '@codinglabsau/gooey'
 
 const iconsCode = `<script setup lang="ts">
 import { Button } from '@codinglabsau/gooey'
-import { Mail } from 'lucide-vue-next'
+import { Mail } from '@lucide/vue'
 <\/script>
 
 <template>
@@ -42,7 +42,7 @@ import { Mail } from 'lucide-vue-next'
 
 const statesCode = `<script setup lang="ts">
 import { Button } from '@codinglabsau/gooey'
-import { Loader2 } from 'lucide-vue-next'
+import { Loader2 } from '@lucide/vue'
 <\/script>
 
 <template>

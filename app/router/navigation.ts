@@ -1,5 +1,5 @@
 import type { Component } from "vue"
-import { BookOpen, Blocks, FormInput, Layout, Columns } from "lucide-vue-next"
+import { BookOpen, Blocks, FormInput, Layout, Columns } from "@lucide/vue"
 
 export interface NavigationItem {
   name: string
