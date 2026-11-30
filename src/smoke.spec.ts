@@ -49,6 +49,7 @@ const showcases = {
   label: "/components/label",
   layout: "/components/two-column-layout",
   menubar: "/components/menubar",
+  "native-select": "/components/native-select",
   "number-field": "/components/number-field",
   pagination: "/components/pagination",
   "pin-input": "/components/pin-input",
