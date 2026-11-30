@@ -1,6 +1,12 @@
 # Upgrading to 3.0 from 2.x
 
-Version 3.0 moves the chart components to shadcn-vue's current chart, and adds `SeriesChart` on top of it.
+Version 3.0 requires Tailwind CSS v4, re-syncs every shadcn-vue component with upstream, moves the chart components to shadcn-vue's current chart, and adds `SeriesChart` on top of it.
+
+## Tailwind CSS v4 required
+
+shadcn-vue's registry is written for Tailwind v4, so Gooey now is too: upstream components drop in as written instead of being patched for v3. The v3 preset (`@codinglabsau/gooey/presets/v3`) and the deprecated `preset` export are removed, as is the `tailwindcss-animate` peer.
+
+Move your app to Tailwind v4 first: run `npx @tailwindcss/upgrade`, then follow the [theme setup](theme). Tailwind v4 needs Safari 16.4+, Chrome 111+ and Firefox 128+. Apps that have to stay on Tailwind v3 should stay on Gooey 2.x.
 
 ## Chart components replaced
 
@@ -32,8 +38,6 @@ Version 3.0 moves the chart components to shadcn-vue's current chart, and adds `
 ```
 
 For a series whose last value is still filling (today's sales, this month's sign-ups), `SeriesChart` draws the value so far and its estimate for you; see [Series Chart](/components/series-chart).
-
-**Tailwind v3:** the chart uses two Tailwind v4 shorthands that the v3 preset now provides, so keep `@codinglabsau/gooey/presets/v3` in your config.
 
 ## Icons: `lucide-vue-next` to `@lucide/vue`
 

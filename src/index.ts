@@ -1,6 +1,3 @@
-// tailwind presets
-import preset from "@/presets/preset"
-
 // plugin
 export { gooey } from "@/plugin"
 export type { GooeyOptions } from "@/plugin"
@@ -86,4 +83,3 @@ export * from "@/components/textarea"
 export * from "@/components/toggle"
 export * from "@/components/toggle-group"
 
-export { preset }

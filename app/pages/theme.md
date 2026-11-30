@@ -1,8 +1,8 @@
 # Theme
 
-This package requires configuration with Tailwind CSS to render styles. Choose the setup for your Tailwind version.
+Gooey requires Tailwind CSS v4.
 
-## Tailwind CSS v4 Setup
+## Setup
 
 1. Install dependencies:
 
@@ -37,40 +37,6 @@ tokens into your own `@theme` block: the preset declares colors with
 the element it lands on. A hand-copied `@theme` block resolves once at `:root`
 instead, and a `.dark` class anywhere below the root then flips the raw triples
 but not the colors, leaving light cards and dark-on-dark text on a dark page.
-
-## Tailwind CSS v3 Setup
-
-1. Install dependencies:
-
-```bash
-npm install -D tailwindcss@3 postcss autoprefixer tailwindcss-animate
-```
-
-2. Add the preset to your `tailwind.config.js`:
-
-```js
-import { preset } from '@codinglabsau/gooey/presets/v3'
-
-export default {
-  darkMode: ['class'],
-  presets: [preset],
-  content: [
-    './node_modules/@codinglabsau/gooey/{src,dist}/**/*.{js,vue}',
-    // ... your content paths
-  ],
-}
-```
-
-3. Import the theme CSS in your main stylesheet:
-
-```css
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@import '@codinglabsau/gooey/presets/slate.css';
-@import '@codinglabsau/gooey/style.css';
-```
 
 ## Customising the theme
 

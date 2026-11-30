@@ -171,7 +171,7 @@ const settingsItems = navItems.filter((item) => item.group === "Settings")
 
             <li>Works with existing TwoColumnLayout components</li>
 
-            <li>Tailwind v3 and v4 compatible CSS variables</li>
+            <li>Tailwind v4 CSS variables</li>
           </ul>
         </div>
 
