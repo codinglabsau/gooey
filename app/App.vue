@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, provide } from "vue"
 import { useColorMode } from "@vueuse/core"
-import { Moon, Sun } from "lucide-vue-next"
+import { Moon, Sun } from "@lucide/vue"
 
 import {
   TwoColumnLayout,

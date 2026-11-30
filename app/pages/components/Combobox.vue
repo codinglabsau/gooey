@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /* eslint-disable no-useless-escape */
 import { ref } from "vue"
-import { Check, Search, X } from "lucide-vue-next"
+import { Check, Search, X } from "@lucide/vue"
 import {
   Combobox,
   ComboboxAnchor,
@@ -32,7 +32,7 @@ const multiSearchValue = ref("")
 
 const singleCode = `<script setup lang="ts">
 import { ref } from 'vue'
-import { Check, Search } from 'lucide-vue-next'
+import { Check, Search } from '@lucide/vue'
 import {
   Combobox,
   ComboboxAnchor,
@@ -87,7 +87,7 @@ import {
   ComboboxList,
   ComboboxGroup,
 } from '@codinglabsau/gooey'
-import { Check } from 'lucide-vue-next'
+import { Check } from '@lucide/vue'
 
 const values = ref([])
 <\/script>

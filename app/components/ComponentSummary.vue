@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router"
 import { computed } from "vue"
-import { ArrowRight } from "lucide-vue-next"
+import { ArrowRight } from "@lucide/vue"
 import { Button } from "@/components/button"
 import { Heading } from "@"
 import { ShadcnLogo, CodingLabsLogo } from "@app/components"

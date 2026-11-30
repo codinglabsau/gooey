@@ -11,7 +11,7 @@ import {
   X,
   Sun,
   Moon,
-} from "lucide-vue-next"
+} from "@lucide/vue"
 
 import {
   CollapsibleTwoColumnLayout,

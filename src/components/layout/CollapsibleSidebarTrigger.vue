@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue"
-import { PanelLeft } from "lucide-vue-next"
+import { PanelLeft } from "@lucide/vue"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/button"
 import { useCollapsibleSidebar } from "./collapsible-utils"

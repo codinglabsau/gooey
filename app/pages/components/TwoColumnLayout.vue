@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* eslint-disable no-useless-escape */
-import { Expand } from "lucide-vue-next"
+import { Expand } from "@lucide/vue"
 
 import { Button } from "@/components/button"
 import { CodeBlock, ComponentHeading } from "@app/components"

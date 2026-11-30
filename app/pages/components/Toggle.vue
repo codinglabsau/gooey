@@ -1,12 +1,12 @@
 <script setup lang="ts">
 /* eslint-disable no-useless-escape */
 import { Toggle } from "@/components/toggle"
-import { Bold, Italic, Underline } from "lucide-vue-next"
+import { Bold, Italic, Underline } from "@lucide/vue"
 import { CodeBlock, ComponentHeading } from "@app/components"
 
 const code = `<script setup lang="ts">
 import { Toggle } from '@codinglabsau/gooey'
-import { Bold } from 'lucide-vue-next'
+import { Bold } from '@lucide/vue'
 <\/script>
 
 <template>
