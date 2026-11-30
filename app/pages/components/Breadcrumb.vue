@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* eslint-disable no-useless-escape */
-import { ChevronRight, Slash } from "lucide-vue-next"
+import { ChevronRight, Slash } from "@lucide/vue"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -45,7 +45,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@codinglabsau/gooey'
-import { Slash } from 'lucide-vue-next'
+import { Slash } from '@lucide/vue'
 <\/script>
 
 <template>

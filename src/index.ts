@@ -1,6 +1,3 @@
-// tailwind presets
-import preset from "@/presets/preset"
-
 // plugin
 export { gooey } from "@/plugin"
 export type { GooeyOptions } from "@/plugin"
@@ -22,6 +19,7 @@ export * from "@/components/heading"
 export * from "@/components/accordion"
 export * from "@/components/number"
 export * from "@/components/price"
+export * from "@/components/series-chart"
 export * from "@/components/tooltip"
 
 // shadcn components
@@ -57,6 +55,7 @@ export * from "@/components/item"
 export * from "@/components/kbd"
 export * from "@/components/label"
 export * from "@/components/menubar"
+export * from "@/components/native-select"
 export * from "@/components/navigation-menu"
 export * from "@/components/number-field"
 export * from "@/components/pagination"
@@ -84,5 +83,3 @@ export * from "@/components/tags-input"
 export * from "@/components/textarea"
 export * from "@/components/toggle"
 export * from "@/components/toggle-group"
-
-export { preset }

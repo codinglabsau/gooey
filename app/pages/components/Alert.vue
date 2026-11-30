@@ -1,12 +1,12 @@
 <script setup lang="ts">
 /* eslint-disable no-useless-escape */
-import { Terminal, AlertCircle } from "lucide-vue-next"
+import { Terminal, AlertCircle } from "@lucide/vue"
 import { Alert, AlertTitle, AlertDescription } from "@/components/alert"
 import { CodeBlock, ComponentHeading } from "@app/components"
 
 const defaultCode = `<script setup lang="ts">
 import { Alert, AlertTitle, AlertDescription } from '@codinglabsau/gooey'
-import { Terminal } from 'lucide-vue-next'
+import { Terminal } from '@lucide/vue'
 <\/script>
 
 <template>
@@ -19,7 +19,7 @@ import { Terminal } from 'lucide-vue-next'
 
 const destructiveCode = `<script setup lang="ts">
 import { Alert, AlertTitle, AlertDescription } from '@codinglabsau/gooey'
-import { AlertCircle } from 'lucide-vue-next'
+import { AlertCircle } from '@lucide/vue'
 <\/script>
 
 <template>

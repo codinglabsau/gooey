@@ -2,8 +2,8 @@
 import type { PrimitiveProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import type { ButtonGroupVariants } from "."
-import { Primitive } from "reka-ui"
 import { cn } from "@/lib/utils"
+import { Primitive } from "reka-ui"
 
 interface Props extends PrimitiveProps {
   class?: HTMLAttributes["class"]
@@ -18,13 +18,12 @@ const props = withDefaults(defineProps<Props>(), {
 <template>
   <Primitive
     role="group"
-    data-slot="button-group"
     :data-orientation="props.orientation"
     :as="as"
     :as-child="asChild"
     :class="
       cn(
-        'flex items-center gap-2 rounded-md border bg-muted px-4 text-sm font-medium shadow-xs [&_svg]:pointer-events-none [&_svg:not([class*=\'size-\'])]:size-4',
+        `flex items-center gap-2 rounded-md border bg-muted px-4 text-sm font-medium shadow-xs [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4`,
         props.class,
       )
     "

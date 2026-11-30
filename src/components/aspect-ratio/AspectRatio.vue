@@ -6,7 +6,7 @@ const props = defineProps<AspectRatioProps>()
 </script>
 
 <template>
-  <AspectRatio v-bind="props">
-    <slot />
+  <AspectRatio v-slot="slotProps" data-slot="aspect-ratio" v-bind="props">
+    <slot v-bind="slotProps" />
   </AspectRatio>
 </template>

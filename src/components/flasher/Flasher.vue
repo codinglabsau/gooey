@@ -9,7 +9,7 @@ import {
   OctagonXIcon,
   TriangleAlertIcon,
   XIcon,
-} from "lucide-vue-next"
+} from "@lucide/vue"
 import { cn } from "@/lib/utils"
 import { useFlasher, type ErrorBag, type ObjectFormat } from "./use-flasher"
 

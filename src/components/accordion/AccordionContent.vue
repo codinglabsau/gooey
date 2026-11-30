@@ -2,8 +2,8 @@
 import type { AccordionContentProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
-import { AccordionContent } from "reka-ui"
 import { cn } from "@/lib/utils"
+import { AccordionContent } from "reka-ui"
 
 const props = defineProps<AccordionContentProps & { class?: HTMLAttributes["class"] }>()
 
@@ -12,6 +12,7 @@ const delegatedProps = reactiveOmit(props, "class")
 
 <template>
   <AccordionContent
+    data-slot="accordion-content"
     v-bind="delegatedProps"
     class="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
   >

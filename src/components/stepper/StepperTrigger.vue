@@ -2,8 +2,8 @@
 import type { StepperTriggerProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
-import { StepperTrigger, useForwardProps } from "reka-ui"
 import { cn } from "@/lib/utils"
+import { StepperTrigger, useForwardProps } from "reka-ui"
 
 const props = defineProps<StepperTriggerProps & { class?: HTMLAttributes["class"] }>()
 

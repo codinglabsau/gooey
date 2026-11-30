@@ -6,7 +6,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/input-group"
-import { Search, Mail } from "lucide-vue-next"
+import { Search, Mail } from "@lucide/vue"
 import { CodeBlock, ComponentHeading } from "@app/components"
 
 const code = `<script setup lang="ts">
@@ -15,7 +15,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from '@codinglabsau/gooey'
-import { Mail } from 'lucide-vue-next'
+import { Mail } from '@lucide/vue'
 <\/script>
 
 <template>

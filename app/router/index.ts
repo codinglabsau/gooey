@@ -52,6 +52,7 @@ import {
   Label,
   LaravelPaginator,
   Menubar,
+  NativeSelect,
   Number,
   NumberField,
   Pagination,
@@ -66,6 +67,7 @@ import {
   Select,
   SimpleSelect,
   Separator,
+  SeriesChart,
   Sheet,
   Sidebar,
   Skeleton,
@@ -370,6 +372,12 @@ const routes = [
         meta: { layout: ComponentLayout, shadcn: true, title: "Label" },
       },
       {
+        name: "Native Select",
+        path: "/components/native-select",
+        component: NativeSelect,
+        meta: { layout: ComponentLayout, shadcn: true, title: "Native Select" },
+      },
+      {
         name: "Number",
         path: "/components/number",
         component: Number,
@@ -511,6 +519,12 @@ const routes = [
         path: "/components/resizable",
         component: Resizable,
         meta: { layout: ComponentLayout, shadcn: true, title: "Resizable" },
+      },
+      {
+        name: "Series Chart",
+        path: "/components/series-chart",
+        component: SeriesChart,
+        meta: { layout: ComponentLayout, title: "Series Chart" },
       },
       {
         name: "Sheet / Slideover",

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue"
-import { ArrowRight, Blocks, Paintbrush, Zap } from "lucide-vue-next"
+import { ArrowRight, Blocks, Paintbrush, Zap } from "@lucide/vue"
 import { Button } from "@/components/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/card"
 import { Heading } from "@/components/heading"

@@ -2,10 +2,10 @@
 import type { PaginationLastProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import type { ButtonVariants } from "@/components/button"
+import { ChevronRightIcon } from "@lucide/vue"
 import { reactiveOmit } from "@vueuse/core"
-import { ChevronRightIcon } from "lucide-vue-next"
-import { PaginationLast, useForwardProps } from "reka-ui"
 import { cn } from "@/lib/utils"
+import { PaginationLast, useForwardProps } from "reka-ui"
 import { buttonVariants } from "@/components/button"
 
 const props = withDefaults(

@@ -2,8 +2,8 @@
 import type { PinInputInputProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
-import { PinInputInput, useForwardProps } from "reka-ui"
 import { cn } from "@/lib/utils"
+import { PinInputInput, useForwardProps } from "reka-ui"
 
 const props = defineProps<PinInputInputProps & { class?: HTMLAttributes["class"] }>()
 
@@ -14,10 +14,11 @@ const forwardedProps = useForwardProps(delegatedProps)
 
 <template>
   <PinInputInput
+    data-slot="pin-input-slot"
     v-bind="forwardedProps"
     :class="
       cn(
-        'relative flex h-9 w-9 items-center justify-center border-y border-r border-input text-center text-sm transition-all first:rounded-l-md first:border-l last:rounded-r-md focus:relative focus:z-10 focus:ring-2 focus:ring-ring focus:outline-none',
+        'relative flex h-9 w-9 items-center justify-center border-y border-r border-input text-center text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md focus:z-10 focus:border-ring focus:ring-3 focus:ring-ring/50 aria-invalid:border-destructive focus:aria-invalid:border-destructive focus:aria-invalid:ring-destructive/20 dark:bg-input/30 dark:focus:aria-invalid:ring-destructive/40',
         props.class,
       )
     "

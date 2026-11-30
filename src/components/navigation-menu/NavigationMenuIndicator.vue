@@ -2,8 +2,8 @@
 import type { NavigationMenuIndicatorProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
-import { NavigationMenuIndicator, useForwardProps } from "reka-ui"
 import { cn } from "@/lib/utils"
+import { NavigationMenuIndicator, useForwardProps } from "reka-ui"
 
 const props = defineProps<NavigationMenuIndicatorProps & { class?: HTMLAttributes["class"] }>()
 
@@ -14,6 +14,7 @@ const forwardedProps = useForwardProps(delegatedProps)
 
 <template>
   <NavigationMenuIndicator
+    data-slot="navigation-menu-indicator"
     v-bind="forwardedProps"
     :class="
       cn(
