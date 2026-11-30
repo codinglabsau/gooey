@@ -66,6 +66,7 @@ import {
   Select,
   SimpleSelect,
   Separator,
+  SeriesChart,
   Sheet,
   Sidebar,
   Skeleton,
@@ -511,6 +512,12 @@ const routes = [
         path: "/components/resizable",
         component: Resizable,
         meta: { layout: ComponentLayout, shadcn: true, title: "Resizable" },
+      },
+      {
+        name: "Series Chart",
+        path: "/components/series-chart",
+        component: SeriesChart,
+        meta: { layout: ComponentLayout, title: "Series Chart" },
       },
       {
         name: "Sheet / Slideover",

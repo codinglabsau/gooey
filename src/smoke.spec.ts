@@ -60,6 +60,7 @@ const showcases = {
   "scroll-area": "/components/scroll-area",
   select: "/components/select",
   separator: "/components/separator",
+  "series-chart": "/components/series-chart",
   sheet: "/components/sheet",
   sidebar: "/components/sidebar",
   skeleton: "/components/skeleton",
