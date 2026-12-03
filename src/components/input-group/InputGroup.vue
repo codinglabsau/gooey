@@ -13,7 +13,7 @@ const props = defineProps<{
     role="group"
     :class="
       cn(
-        'group/input-group relative flex w-full items-center rounded-md border border-input outline-none dark:bg-input/30',
+        'group/input-group relative flex w-full items-center rounded-md border border-input bg-field outline-none',
         'h-9 min-w-0 has-[>textarea]:h-auto',
 
         // Variants based on alignment.
