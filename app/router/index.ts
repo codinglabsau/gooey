@@ -194,7 +194,7 @@ const routes = [
         name: "Combobox",
         path: "/components/combobox",
         component: Combobox,
-        meta: { layout: ComponentLayout, shadcn: true, title: "Combobox" },
+        meta: { layout: ComponentLayout, shadcn: true, modified: true, title: "Combobox" },
       },
       {
         name: "Command",
@@ -349,19 +349,19 @@ const routes = [
         name: "Input",
         path: "/components/input",
         component: Input,
-        meta: { layout: ComponentLayout, shadcn: true, title: "Input" },
+        meta: { layout: ComponentLayout, shadcn: true, modified: true, title: "Input" },
       },
       {
         name: "Input Group",
         path: "/components/input-group",
         component: InputGroup,
-        meta: { layout: ComponentLayout, shadcn: true, title: "Input Group" },
+        meta: { layout: ComponentLayout, shadcn: true, modified: true, title: "Input Group" },
       },
       {
         name: "Input OTP",
         path: "/components/input-otp",
         component: InputOTP,
-        meta: { layout: ComponentLayout, shadcn: true, title: "Input OTP" },
+        meta: { layout: ComponentLayout, shadcn: true, modified: true, title: "Input OTP" },
       },
       {
         name: "Label",
@@ -379,13 +379,13 @@ const routes = [
         name: "Number Field",
         path: "/components/number-field",
         component: NumberField,
-        meta: { layout: ComponentLayout, shadcn: true, title: "Number Field" },
+        meta: { layout: ComponentLayout, shadcn: true, modified: true, title: "Number Field" },
       },
       {
         name: "Pin Input",
         path: "/components/pin-input",
         component: PinInput,
-        meta: { layout: ComponentLayout, shadcn: true, title: "Pin Input" },
+        meta: { layout: ComponentLayout, shadcn: true, modified: true, title: "Pin Input" },
       },
       {
         name: "Price",
@@ -409,7 +409,7 @@ const routes = [
         name: "Select",
         path: "/components/select",
         component: Select,
-        meta: { layout: ComponentLayout, shadcn: true, title: "Select" },
+        meta: { layout: ComponentLayout, shadcn: true, modified: true, title: "Select" },
       },
       {
         name: "Simple Select",
@@ -433,13 +433,13 @@ const routes = [
         name: "Tags Input",
         path: "/components/tags-input",
         component: TagsInput,
-        meta: { layout: ComponentLayout, shadcn: true, title: "Tags Input" },
+        meta: { layout: ComponentLayout, shadcn: true, modified: true, title: "Tags Input" },
       },
       {
         name: "Textarea",
         path: "/components/textarea",
         component: Textarea,
-        meta: { layout: ComponentLayout, shadcn: true, title: "Textarea" },
+        meta: { layout: ComponentLayout, shadcn: true, modified: true, title: "Textarea" },
       },
       {
         name: "Toggle",

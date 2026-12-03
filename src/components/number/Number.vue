@@ -58,7 +58,7 @@ const resolvedFormatOptions = computed<Intl.NumberFormatOptions | undefined>(() 
     :class="$props.class"
   >
     <NumberFieldContent>
-      <NumberFieldInput :placeholder="placeholder" />
+      <NumberFieldInput :placeholder="placeholder" class="px-3 text-start" />
     </NumberFieldContent>
   </NumberField>
 </template>
