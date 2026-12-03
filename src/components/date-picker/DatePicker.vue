@@ -43,7 +43,7 @@ defineOptions({
         :disabled="disabled"
         :class="
           cn(
-            'w-[280px] justify-start text-left font-normal',
+            'w-[280px] justify-start bg-field text-left font-normal dark:bg-field',
             !model && 'text-muted-foreground',
             props.class,
           )

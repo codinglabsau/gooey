@@ -12,6 +12,7 @@ describe("slate field background", () => {
     ["/components/select", 'button[role="combobox"]'],
     ["/components/number", 'input[role="spinbutton"]'],
     ["/components/price", 'input[role="spinbutton"]'],
+    ["/components/date-picker", 'button[aria-haspopup="dialog"]'],
   ]
 
   const visit = (page: string, dark: boolean) => {
