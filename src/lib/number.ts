@@ -11,7 +11,7 @@ export function toNumberOrUndefined(value: number | string | null | undefined): 
     return undefined
   }
 
-  const number = Number(value)
+  const number = /^-?(\d+(\.\d*)?|\.\d+)$/.test(value.trim()) ? Number(value) : NaN
 
   if (Number.isNaN(number)) {
     // eslint-disable-next-line no-console
