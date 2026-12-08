@@ -23,14 +23,7 @@ describe("Number", () => {
     cy.get('[data-cy="nullable"] input').should("have.value", "")
   })
 
-  it("leaves the v-model undefined when cleared by default", () => {
-    cy.get('[data-cy="basic"] input').type("5").blur()
-    cy.get('[data-cy="model-value"]').should("contain.text", "5")
-    cy.get('[data-cy="basic"] input').clear().blur()
-    cy.get('[data-cy="model-value"]').should("not.exist")
-  })
-
-  it("sets the v-model to null when cleared with an empty value of null", () => {
+  it("sets the v-model to null when cleared", () => {
     cy.get('[data-cy="nullable"] input').type("5").blur()
     cy.get('[data-cy="nullable-value"]').should("contain.text", "Value: 5")
     cy.get('[data-cy="nullable"] input').clear().blur()

@@ -4,7 +4,7 @@ import { ref } from "vue"
 import { Number } from "@/components/number"
 import { CodeBlock, ComponentHeading } from "@app/components"
 
-const basic = ref<number>()
+const basic = ref<number | null>()
 const integer = ref<number>()
 const nullable = ref<number | string | null>("")
 const numericString = ref<number | string | null>("1234.5")
@@ -40,7 +40,7 @@ const quantity = ref<number>()
     <div class="mt-4 max-w-xs space-y-2">
       <Number v-model="basic" :min="0" :max="100" :step="1" data-cy="basic" />
 
-      <p v-if="basic !== undefined" class="text-sm text-muted-foreground" data-cy="model-value">
+      <p v-if="basic != null" class="text-sm text-muted-foreground" data-cy="model-value">
         Value: {{ basic }}
       </p>
     </div>
@@ -65,13 +65,12 @@ const quantity = ref<number>()
     <ComponentHeading class="mt-8">Empty Values</ComponentHeading>
 
     <p class="mt-2 text-sm text-muted-foreground">
-      An empty string renders as an empty input. Clearing the input leaves the v-model undefined,
-      which JSON.stringify drops from a form submission. Pass <code>:empty-value="null"</code> to
-      set it to null instead, so the server can clear the field.
+      An empty string renders as an empty input. Clearing the input sets the v-model to null, so it
+      stays in a JSON form submission and the server can clear the field.
     </p>
 
     <div class="mt-4 max-w-xs space-y-2">
-      <Number v-model="nullable" :empty-value="null" placeholder="Unlimited" data-cy="nullable" />
+      <Number v-model="nullable" placeholder="Unlimited" data-cy="nullable" />
 
       <p class="text-sm text-muted-foreground" data-cy="nullable-value">
         Value: {{ JSON.stringify(nullable) }}

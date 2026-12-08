@@ -1,12 +1,12 @@
-<script setup lang="ts" generic="TEmpty extends null | undefined = never">
+<script setup lang="ts">
 import type { HTMLAttributes, Ref } from "vue"
 import { computed, useModel } from "vue"
 import { NumberField, NumberFieldContent, NumberFieldInput } from "@/components/number-field"
 import { toNumberOrUndefined } from "@/lib/number"
 
 /**
- * v-model is a `number` representing the amount in **dollars** (e.g. `19.99`). Clearing the input
- * sets it to `emptyValue` (undefined unless set; pass `null` to keep the field in a JSON payload).
+ * v-model is a `number` representing the amount in **dollars** (e.g. `19.99`), or `null` once the
+ * input is cleared.
  * Consumers do not need to convert to/from cents.
  */
 const props = withDefaults(
@@ -21,8 +21,6 @@ const props = withDefaults(
     placeholder?: string
     class?: HTMLAttributes["class"]
     modelValue?: number | string | null
-    /** What the v-model is set to when the input is cleared. Pass `null` so the field survives JSON serialisation. */
-    emptyValue?: TEmpty
   }>(),
   {
     currency: "AUD",
@@ -34,16 +32,16 @@ const props = withDefaults(
 )
 
 defineEmits<{
-  "update:modelValue": [value: number | TEmpty]
+  "update:modelValue": [value: number | null]
 }>()
 
-// The emit is declared apart from the prop so its type stays `number` unless `emptyValue` is set.
+// Cleared is `null`, not reka-ui's `undefined`: JSON.stringify drops `undefined`, so a form could never clear the field.
 const model: Ref<number | string | null | undefined> = useModel(props, "modelValue")
 
 const numericModel = computed<number | undefined>({
   get: () => toNumberOrUndefined(model.value),
   set: (value) => {
-    model.value = value ?? props.emptyValue
+    model.value = value ?? null
   },
 })
 
