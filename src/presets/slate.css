@@ -25,6 +25,9 @@
   --border: 214.3 31.8% 91.4%;
   --input: 214.3 31.8% 91.4%;
 
+  /* Background of form fields: inputs, textareas, select triggers and the like */
+  --field: 0 0% 100%;
+
   --primary: 222.2 47.4% 11.2%;
   --primary-foreground: 210 40% 98%;
 
@@ -77,6 +80,9 @@
 
   --border: 217.2 32.6% 17.5%;
   --input: 217.2 32.6% 17.5%;
+
+  /* --input at 30% over --background, as an opaque colour */
+  --field: 220.3 52.9% 8.7%;
 
   --primary: 210 40% 98%;
   --primary-foreground: 222.2 47.4% 11.2%;

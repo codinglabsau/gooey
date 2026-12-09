@@ -4,8 +4,12 @@ import { ref } from "vue"
 import { Number } from "@/components/number"
 import { CodeBlock, ComponentHeading } from "@app/components"
 
-const basic = ref<number>()
+const basic = ref<number | null>()
 const integer = ref<number>()
+const nullable = ref<number | string | null>("")
+const numericString = ref<number | string | null>("1234.5")
+const blankString = ref<number | string | null>(" ")
+const formattedString = ref<number | string | null>("1,234.56")
 
 const code = `<script setup lang="ts">
 import { ref } from 'vue'
@@ -36,7 +40,7 @@ const quantity = ref<number>()
     <div class="mt-4 max-w-xs space-y-2">
       <Number v-model="basic" :min="0" :max="100" :step="1" data-cy="basic" />
 
-      <p v-if="basic !== undefined" class="text-sm text-muted-foreground" data-cy="model-value">
+      <p v-if="basic != null" class="text-sm text-muted-foreground" data-cy="model-value">
         Value: {{ basic }}
       </p>
     </div>
@@ -56,6 +60,38 @@ const quantity = ref<number>()
       <p v-if="integer !== undefined" class="text-sm text-muted-foreground" data-cy="integer-value">
         Value: {{ integer }}
       </p>
+    </div>
+
+    <ComponentHeading class="mt-8">Empty Values</ComponentHeading>
+
+    <p class="mt-2 text-sm text-muted-foreground">
+      An empty string renders as an empty input. Clearing the input sets the v-model to null, so it
+      stays in a JSON form submission and the server can clear the field.
+    </p>
+
+    <div class="mt-4 max-w-xs space-y-2">
+      <Number v-model="nullable" placeholder="Unlimited" data-cy="nullable" />
+
+      <p class="text-sm text-muted-foreground" data-cy="nullable-value">
+        Value: {{ JSON.stringify(nullable) }}
+      </p>
+    </div>
+
+    <ComponentHeading class="mt-8">String Values</ComponentHeading>
+
+    <p class="mt-2 text-sm text-muted-foreground">
+      A plain numeric string, as a backend might send for a decimal column, is read as a number. A
+      blank string renders as an empty input. A formatted string such as
+      <code>"1,234.56"</code> cannot be read reliably across locales, so it renders as an empty
+      input and logs a console warning.
+    </p>
+
+    <div class="mt-4 max-w-xs space-y-2">
+      <Number v-model="numericString" data-cy="numeric-string" />
+
+      <Number v-model="blankString" data-cy="blank-string" />
+
+      <Number v-model="formattedString" data-cy="formatted-string" />
     </div>
 
     <ComponentHeading class="mt-8">Disabled</ComponentHeading>

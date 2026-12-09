@@ -95,4 +95,21 @@ To customise these, override the CSS variables in your stylesheet:
 }
 ```
 
+### Form fields
+
+Inputs, textareas, select triggers and the other form fields fill with
+`--field`, so they stay distinct on a tinted page background. Slate sets it to
+white in light mode and a lifted dark tone in dark mode. Override it like any
+other colour, or use `bg-field` on your own field-like components:
+
+```css
+:root {
+  --field: 0 0% 100%;
+}
+
+.dark {
+  --field: 220.3 52.9% 8.7%;
+}
+```
+
 Colours use HSL values without the `hsl()` wrapper (see [Tailwind CSS variables](https://tailwindcss.com/docs/customizing-colors#using-css-variables)).

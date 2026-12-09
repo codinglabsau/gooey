@@ -157,4 +157,16 @@ describe("template spec", () => {
     cy.get("[data-sonner-toast]").contains("Profile saved")
     cy.get("[data-sonner-toast]").contains("Loose server toast")
   })
+
+  it("mounts with null errors", () => {
+    cy.visit("/components/flasher?errors=null", {
+      onBeforeLoad(win) {
+        cy.spy(win.console, "warn").as("consoleWarn")
+      },
+    })
+
+    cy.get('[data-cy="prop-info"]').should("exist")
+    cy.get("[data-sonner-toast]").should("not.exist")
+    cy.get("@consoleWarn").should("not.have.been.calledWithMatch", /Unhandled error/)
+  })
 })
