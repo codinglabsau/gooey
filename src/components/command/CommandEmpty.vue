@@ -2,9 +2,9 @@
 import type { PrimitiveProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
+import { cn } from "@/lib/utils"
 import { Primitive } from "reka-ui"
 import { computed } from "vue"
-import { cn } from "@/lib/utils"
 import { useCommand } from "."
 
 const props = defineProps<PrimitiveProps & { class?: HTMLAttributes["class"] }>()
@@ -18,6 +18,7 @@ const isRender = computed(() => !!filterState.search && filterState.filtered.cou
 <template>
   <Primitive
     v-if="isRender"
+    data-slot="command-empty"
     v-bind="delegatedProps"
     :class="cn('py-6 text-center text-sm', props.class)"
   >

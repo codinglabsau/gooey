@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-vue-next"
+import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "@lucide/vue"
 import { buttonVariants } from "@/components/button"
 import { cn } from "@/lib/utils"
 import GooeyLink from "@/components/gooey-link/GooeyLink.vue"

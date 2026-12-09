@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import type { CarouselEmits, CarouselProps, WithClassAsProps } from "./interface"
 import { cn } from "@/lib/utils"
 import { useProvideCarousel } from "./useCarousel"
-import type { CarouselEmits, CarouselProps, WithClassAsProps } from "./interface"
 
 const props = withDefaults(defineProps<CarouselProps & WithClassAsProps>(), {
   orientation: "horizontal",
@@ -49,6 +49,7 @@ function onKeyDown(event: KeyboardEvent) {
 
 <template>
   <div
+    data-slot="carousel"
     :class="cn('relative', props.class)"
     role="region"
     aria-roledescription="carousel"
@@ -56,13 +57,13 @@ function onKeyDown(event: KeyboardEvent) {
     @keydown="onKeyDown"
   >
     <slot
-      :can-scroll-next="canScrollNext"
-      :can-scroll-prev="canScrollPrev"
-      :carousel-api="carouselApi"
-      :carousel-ref="carouselRef"
-      :orientation="orientation"
-      :scroll-next="scrollNext"
-      :scroll-prev="scrollPrev"
+      :can-scroll-next
+      :can-scroll-prev
+      :carousel-api
+      :carousel-ref
+      :orientation
+      :scroll-next
+      :scroll-prev
     />
   </div>
 </template>

@@ -25,7 +25,7 @@ Now that the prerequisites are out of the way, you are ready to install:
 npm install @codinglabsau/gooey
 ```
 
-This library supports both **Tailwind CSS v3** and **Tailwind CSS v4**. See the [theme setup](theme) page for version-specific configuration.
+This library requires **Tailwind CSS v4**. See the [theme setup](theme) page for configuration.
 
 ## Plugin setup (optional)
 

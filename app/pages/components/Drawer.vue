@@ -12,7 +12,7 @@ import {
   DrawerContent,
   DrawerTitle,
 } from "@/components/drawer"
-import { Minus, Plus } from "lucide-vue-next"
+import { Minus, Plus } from "@lucide/vue"
 import { CodeBlock, ComponentHeading } from "@app/components"
 
 const goal = ref(5)

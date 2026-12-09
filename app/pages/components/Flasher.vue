@@ -2,7 +2,7 @@
 /* eslint-disable no-useless-escape */
 import { ref } from "vue"
 import { useRoute } from "vue-router"
-import { Hammer } from "lucide-vue-next"
+import { Hammer } from "@lucide/vue"
 import { useColorMode } from "@vueuse/core"
 import { Flasher, useFlasher } from "@/components/flasher"
 import { Button } from "@/components/button"

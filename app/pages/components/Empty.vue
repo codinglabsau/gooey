@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* eslint-disable no-useless-escape */
-import { ArrowUpRightIcon, FolderCode } from "lucide-vue-next"
+import { ArrowUpRightIcon, FolderCode } from "@lucide/vue"
 import { Button } from "@/components/button"
 import {
   Empty,
@@ -13,7 +13,7 @@ import {
 import { CodeBlock, ComponentHeading } from "@app/components"
 
 const code = `<script setup lang="ts">
-import { FolderCode } from 'lucide-vue-next'
+import { FolderCode } from '@lucide/vue'
 import {
   Button, Empty, EmptyContent, EmptyDescription,
   EmptyHeader, EmptyMedia, EmptyTitle,

@@ -2,7 +2,7 @@
 import { ref, onMounted, watch } from "vue"
 import { createHighlighterCore, type HighlighterCore } from "shiki/core"
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript"
-import { Copy, Check } from "lucide-vue-next"
+import { Copy, Check } from "@lucide/vue"
 
 const props = withDefaults(
   defineProps<{

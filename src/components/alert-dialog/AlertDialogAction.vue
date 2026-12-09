@@ -2,10 +2,9 @@
 import type { AlertDialogActionProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
-import { AlertDialogAction } from "reka-ui"
-import type { ButtonVariants } from "@/components/button"
 import { cn } from "@/lib/utils"
-import { buttonVariants } from "@/components/button"
+import { AlertDialogAction } from "reka-ui"
+import { type ButtonVariants, buttonVariants } from "@/components/button"
 
 const props = defineProps<
   AlertDialogActionProps & {
