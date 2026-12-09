@@ -4,8 +4,9 @@ import { ref } from "vue"
 import { Price } from "@/components/price"
 import { CodeBlock, ComponentHeading } from "@app/components"
 
-const basic = ref<number>()
+const basic = ref<number | null>()
 const usd = ref<number>(19.99)
+const nzd = ref<number | null>(25)
 
 const code = `<script setup lang="ts">
 import { ref } from 'vue'
@@ -45,7 +46,7 @@ const amount = ref<number>()
     <div class="mt-4 max-w-xs space-y-2">
       <Price v-model="basic" placeholder="0.00" data-cy="basic" />
 
-      <p v-if="basic !== undefined" class="text-sm text-muted-foreground" data-cy="model-value">
+      <p v-if="basic != null" class="text-sm text-muted-foreground" data-cy="model-value">
         v-model: {{ basic }}
       </p>
     </div>
@@ -64,6 +65,21 @@ const amount = ref<number>()
       <Price v-model="usd" currency="USD" locale="en-US" data-cy="usd" />
 
       <p class="text-sm text-muted-foreground">v-model: {{ usd }}</p>
+    </div>
+
+    <ComponentHeading class="mt-8">Currency Code</ComponentHeading>
+
+    <p class="mt-2 text-sm text-muted-foreground">
+      Pass <code>currency-display="code"</code> to show the ISO code instead of a symbol, so that
+      currencies sharing a symbol can be told apart. Clearing the input sets the v-model to null.
+    </p>
+
+    <div class="mt-4 max-w-xs space-y-2">
+      <Price v-model="nzd" currency="NZD" currency-display="code" data-cy="code" />
+
+      <p class="text-sm text-muted-foreground" data-cy="code-value">
+        v-model: {{ JSON.stringify(nzd) }}
+      </p>
     </div>
 
     <ComponentHeading class="mt-8">Disabled</ComponentHeading>
