@@ -15,6 +15,12 @@ export const badgeVariants = cva(
         success: "border-transparent bg-success text-success-foreground shadow hover:bg-success/80",
         warning: "border-transparent bg-warning text-warning-foreground shadow hover:bg-warning/80",
         outline: "text-foreground",
+        "success-soft":
+          "border-success/25 bg-success/10 text-[color:color-mix(in_srgb,hsl(var(--success))_50%,hsl(var(--foreground)))]",
+        "destructive-soft":
+          "border-destructive/25 bg-destructive/10 text-[color:color-mix(in_srgb,hsl(var(--destructive))_50%,hsl(var(--foreground)))]",
+        "warning-soft":
+          "border-warning/25 bg-warning/10 text-[color:color-mix(in_srgb,hsl(var(--warning))_50%,hsl(var(--foreground)))]",
       },
     },
     defaultVariants: {
