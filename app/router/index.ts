@@ -158,7 +158,7 @@ const routes = [
         name: "Badge",
         path: "/components/badge",
         component: Badge,
-        meta: { layout: ComponentLayout, shadcn: true, title: "Badge" },
+        meta: { layout: ComponentLayout, shadcn: true, modified: true, title: "Badge" },
       },
       {
         name: "Breadcrumb",
