@@ -81,3 +81,47 @@ describe("slate theme chart colours", () => {
       .and("have.css", "background-color", "rgb(19, 185, 130)")
   })
 })
+
+/**
+ * Guards the iOS Safari focus-zoom fix.
+ *
+ * iOS zooms in when a focused field's font size is under 16px. The rule sits
+ * behind `@supports (-webkit-touch-callout: none)`, which only iOS WebKit
+ * matches, so Chromium can't apply it: assert the rule ships instead.
+ */
+describe("slate theme iOS input zoom fix", () => {
+  it("sets fields to at least 16px on iOS", () => {
+    cy.visit("/components/input")
+
+    cy.document().then((doc) => {
+      const rules: CSSRule[] = []
+      const collect = (list: CSSRuleList) => {
+        for (const rule of Array.from(list)) {
+          rules.push(rule)
+          if ("cssRules" in rule) collect((rule as CSSGroupingRule).cssRules)
+        }
+      }
+
+      for (const sheet of Array.from(doc.styleSheets)) {
+        try {
+          collect(sheet.cssRules)
+        } catch {
+          // cross-origin sheet
+        }
+      }
+
+      const fix = rules
+        // the page has its own realm, so `instanceof CSSSupportsRule` is always false here
+        .filter((rule): rule is CSSSupportsRule => rule.constructor.name === "CSSSupportsRule")
+        .filter((rule) => rule.conditionText.includes("-webkit-touch-callout"))
+        .flatMap((rule) => Array.from(rule.cssRules) as CSSStyleRule[])
+        .find((rule) => /input/.test(rule.selectorText))
+
+      expect(fix, "iOS zoom rule").to.not.equal(undefined)
+      expect(fix!.selectorText).to.include("select")
+      expect(fix!.selectorText).to.include("textarea")
+      expect(fix!.style.getPropertyValue("font-size")).to.match(/16px/)
+      expect(fix!.style.getPropertyPriority("font-size")).to.equal("important")
+    })
+  })
+})
