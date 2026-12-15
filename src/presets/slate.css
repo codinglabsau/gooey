@@ -137,4 +137,19 @@
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
   }
+
+  /*
+   * iOS Safari zooms the page when a focused field's font size is under 16px.
+   * `-webkit-touch-callout` is supported only by iOS WebKit, so desktop keeps
+   * the components' own sizes. `!important` is needed because components set
+   * `text-sm` as a utility, which would otherwise beat this layer. Don't use
+   * `maximum-scale=1` on the viewport instead: it blocks pinch zoom.
+   */
+  @supports (-webkit-touch-callout: none) {
+    input,
+    select,
+    textarea {
+      font-size: max(16px, 1em) !important;
+    }
+  }
 }
