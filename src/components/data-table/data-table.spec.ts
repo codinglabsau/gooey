@@ -9,8 +9,8 @@ describe("DataTable", () => {
     cy.visit("/components/data-table")
   })
 
-  it("renders every row with the pinned columns marked", () => {
-    cy.get('[data-cy="row"]').should("have.length", 24)
+  it("renders the first page with the pinned columns marked", () => {
+    cy.get('[data-cy="row"]').should("have.length", 10)
     cy.get('[data-cy="data-table"] thead').should("have.css", "position", "sticky")
     cy.get('[data-cy="row"]').first().find('td[data-pinned="left"]').should("exist")
     cy.get('[data-cy="row"]')
@@ -74,8 +74,42 @@ describe("DataTable", () => {
     cy.contains('[data-cy="filter-bar"] button', "Clear all").click()
 
     cy.get('[data-cy="last-request"]').should("have.text", "(none)")
-    cy.get('[data-cy="row"]').should("have.length", 24)
+    cy.get('[data-cy="row"]').should("have.length", 10)
     cy.get('[data-cy="sort-price"]').should("have.attr", "aria-sort", "none")
+  })
+
+  it("pages through numbered pages and returns to the first page when a filter changes", () => {
+    cy.contains('[data-cy="paginator"] button', "3").click()
+
+    cy.get('[data-cy="last-request"]').should("have.text", "page=3")
+    cy.get('[data-cy="paginator"]').should("contain.text", "Showing 21 to 24 of 24 results")
+    cy.get('[data-cy="row"]').should("have.length", 4)
+
+    cy.get('[data-cy="sort-price"] button').click()
+    cy.get('[data-cy="last-request"]').should("have.text", "sort=price&page=3")
+
+    openFilter("Status")
+    cy.contains('[role="dialog"] button', "Active").click()
+
+    cy.get('[data-cy="last-request"]').should("have.text", "sort=price&filter[status]=active")
+  })
+
+  it("pages with a cursor and drops the cursor when the sort changes", () => {
+    cy.get('[data-cy="pagination-cursor"]').click()
+    cy.get('[data-cy="paginator"]').should("not.contain.text", "results")
+
+    cy.contains('[data-cy="paginator"] button', "Next").click()
+
+    cy.get('[data-cy="last-request"]').should("have.text", `cursor=${btoa("10")}`)
+    cy.get('[data-cy="row"]').first().should("contain.text", "11")
+
+    cy.contains('[data-cy="paginator"] button', "Previous").click()
+    cy.get('[data-cy="last-request"]').should("have.text", `cursor=${btoa("0")}`)
+
+    cy.contains('[data-cy="paginator"] button', "Next").click()
+    cy.get('[data-cy="sort-price"] button').click()
+
+    cy.get('[data-cy="last-request"]').should("have.text", "sort=price")
   })
 
   it("reveals row actions from the ellipsis and runs the chosen one", () => {
@@ -261,7 +295,7 @@ describe("DataTable selection", () => {
 
   it("selects every row on the page from the header or the bar", () => {
     headCheckbox().click()
-    bar().should("contain.text", "24 selected")
+    bar().should("contain.text", "10 selected")
     headCheckbox().should("have.attr", "data-state", "checked")
 
     headCheckbox().click()
@@ -269,19 +303,19 @@ describe("DataTable selection", () => {
 
     rowCheckbox(0).click()
     bar().contains("button", "Select all").click()
-    bar().should("contain.text", "24 selected")
+    bar().should("contain.text", "10 selected")
     bar().contains("button", "Select all").should("not.exist")
   })
 
   it("drops rows that leave the page from the selection", () => {
     headCheckbox().click()
-    bar().should("contain.text", "24 selected")
+    bar().should("contain.text", "10 selected")
 
     openFilter("Status")
     cy.contains('[role="dialog"] button', "Draft").click()
 
     cy.get('[data-cy="row"]').should("have.length", 5)
-    bar().should("contain.text", "5 selected")
+    bar().should("contain.text", "2 selected")
   })
 
   it("puts every action in the menu on small screens", () => {

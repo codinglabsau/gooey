@@ -9,7 +9,7 @@ import type {
   DataTableState,
 } from "@/components/data-table"
 import type { FilterDefinition, FilterRange } from "@/components/filter-bar"
-import { computed, ref } from "vue"
+import { computed, ref, watch } from "vue"
 import { ArchiveIcon, DownloadIcon, PencilIcon, Trash2Icon } from "lucide-vue-next"
 import {
   DataTable,
@@ -29,6 +29,7 @@ import {
   useDataTableState,
 } from "@/components/data-table"
 import { FilterBar } from "@/components/filter-bar"
+import { LaravelPaginator } from "@/components/laravel-paginator"
 import { Button } from "@/components/button"
 import { TableBody, TableRow } from "@/components/table"
 import { CodeBlock, ComponentHeading, ComponentProps } from "@app/components"
@@ -74,6 +75,65 @@ const filterDefinitions: FilterDefinition[] = [
   { key: "stock", label: "Stock", title: "Stock Range", type: "range", min: 0, step: 1 },
 ]
 
+type PaginationMode = "pages" | "cursor"
+
+const perPage = 10
+
+const paginate = (
+  products: Product[],
+  query: string,
+  mode: PaginationMode,
+): Paginator<Product> | CursorPaginatorResponse<Product> => {
+  const { page, cursor } = fromQuery(query)
+
+  if (mode === "cursor") {
+    const offset = cursor ? Number(atob(cursor)) : 0
+    const next = offset + perPage < products.length ? btoa(String(offset + perPage)) : null
+    const prev = offset > 0 ? btoa(String(Math.max(offset - perPage, 0))) : null
+
+    return {
+      data: products.slice(offset, offset + perPage),
+      path: "/products",
+      per_page: perPage,
+      next_cursor: next,
+      prev_cursor: prev,
+      next_page_url: next && `/products?cursor=${next}`,
+      prev_page_url: prev && `/products?cursor=${prev}`,
+    }
+  }
+
+  const lastPage = Math.max(Math.ceil(products.length / perPage), 1)
+  const current = Math.min(Number(page ?? 1), lastPage)
+  const start = (current - 1) * perPage
+  const pageUrl = (number: number) => `/products?page=${number}`
+  const prevUrl = current > 1 ? pageUrl(current - 1) : null
+  const nextUrl = current < lastPage ? pageUrl(current + 1) : null
+
+  return {
+    data: products.slice(start, start + perPage),
+    current_page: current,
+    first_page_url: pageUrl(1),
+    from: products.length ? start + 1 : null,
+    last_page: lastPage,
+    last_page_url: pageUrl(lastPage),
+    next_page_url: nextUrl,
+    path: "/products",
+    per_page: perPage,
+    prev_page_url: prevUrl,
+    to: products.length ? Math.min(start + perPage, products.length) : null,
+    total: products.length,
+    links: [
+      { url: prevUrl, label: "&laquo; Previous", active: false },
+      ...Array.from({ length: lastPage }, (_, index) => ({
+        url: pageUrl(index + 1),
+        label: String(index + 1),
+        active: index + 1 === current,
+      })),
+      { url: nextUrl, label: "Next &raquo;", active: false },
+    ],
+  }
+}
+
 const fakeServer = (query: string): Product[] => {
   const { sort, filters, search } = fromQuery(query, { filters: filterDefinitions })
   const stock = filters.stock as FilterRange | undefined
@@ -97,10 +157,12 @@ const fakeServer = (query: string): Product[] => {
 }
 
 const url = ref("")
-const rows = ref<Product[]>(fakeServer(""))
+const paginationMode = ref<PaginationMode>("pages")
+const response = ref(paginate(fakeServer(""), "", paginationMode.value))
+const rows = computed(() => response.value.data)
 const loading = ref(false)
 
-const { sort, filters, search } = useDataTableState({
+const { sort, filters, search, page, cursor } = useDataTableState({
   state: () => fromQuery(url.value, { filters: filterDefinitions }),
   onChange: (state: DataTableState) => {
     const query = new URLSearchParams()
@@ -119,10 +181,14 @@ const { sort, filters, search } = useDataTableState({
 
     setTimeout(() => {
       url.value = query.toString()
-      rows.value = fakeServer(url.value)
+      response.value = paginate(fakeServer(url.value), url.value, paginationMode.value)
       loading.value = false
     }, 300)
   },
+})
+
+watch(paginationMode, () => {
+  page.value = null
 })
 
 const lastRequest = computed(() => decodeURIComponent(url.value) || "(none)")
@@ -333,6 +399,11 @@ const columnsProps: ComponentProp[] = [
 
 const blur = ref<DataTableBlur>("sm")
 const blurLevels: DataTableBlur[] = ["none", "sm", "md", "lg"]
+const paginationModes: PaginationMode[] = ["pages", "cursor"]
+
+const paginationCode = `const { sort, filters, search, page, cursor } = useDataTableState({ state, onChange })
+
+<LaravelPaginator :paginator="products" v-model:page="page" v-model:cursor="cursor" />`
 
 const tableProps: ComponentProp[] = [
   {
@@ -377,7 +448,7 @@ const stateProps: ComponentProp[] = [
     name: "onChange",
     type: "(state: DataTableState) => void",
     description:
-      "Called once per user change, with changes made in the same tick batched. Make the request here. Filter and search changes reset the page; sort changes keep it.",
+      "Called once per user change, with changes made in the same tick batched. Make the request here. Filter and search changes reset the page and cursor; sort changes keep the page but drop the cursor.",
   },
 ]
 </script>
@@ -419,6 +490,19 @@ const stateProps: ComponentProp[] = [
           @click="blur = level"
         >
           {{ level }}
+        </Button>
+
+        <span class="ml-4">Pagination</span>
+
+        <Button
+          v-for="mode in paginationModes"
+          :key="mode"
+          size="sm"
+          :variant="paginationMode === mode ? 'default' : 'outline'"
+          :data-cy="`pagination-${mode}`"
+          @click="paginationMode = mode"
+        >
+          {{ mode }}
         </Button>
       </div>
 
@@ -513,6 +597,13 @@ const stateProps: ComponentProp[] = [
         </template>
       </DataTable>
 
+      <LaravelPaginator
+        v-model:page="page"
+        v-model:cursor="cursor"
+        :paginator="response"
+        data-cy="paginator"
+      />
+
       <DataTableBulkActions :selection="selection" :actions="bulkActions" :max-buttons="2" />
 
       <div class="space-y-1 text-sm text-muted-foreground">
@@ -545,6 +636,19 @@ const stateProps: ComponentProp[] = [
     <p class="mt-4 text-sm font-medium">Inertia</p>
 
     <CodeBlock class="mt-2" lang="ts" :code="inertiaCode" />
+
+    <ComponentHeading class="mt-8">Pagination</ComponentHeading>
+
+    <p class="mt-2 text-sm text-muted-foreground">
+      LaravelPaginator reads the response Laravel sends back. A paginate() response gets numbered
+      pages and a results count. A simplePaginate() or cursorPaginate() response has no total, so it
+      gets Previous and Next only. Bind v-model:page and v-model:cursor to the values from
+      useDataTableState and the buttons update the table state, so onChange makes the request.
+      Without them it renders plain links, which suits an Inertia page whose paginator was built
+      with withQueryString().
+    </p>
+
+    <CodeBlock class="mt-2" lang="vue" :code="paginationCode" />
 
     <ComponentHeading class="mt-8">Selection and bulk actions</ComponentHeading>
 

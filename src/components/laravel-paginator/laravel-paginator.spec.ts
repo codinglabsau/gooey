@@ -12,12 +12,12 @@ describe("laravel-paginator", () => {
     })
   })
 
-  it("renders cursor paginator with prev/next", () => {
+  it("renders cursor paginator with prev/next links", () => {
     cy.visit("/components/laravel-paginator")
 
     cy.get('[data-cy="cursor"]').within(() => {
-      cy.contains("Previous")
-      cy.contains("Next")
+      cy.contains("a", "Previous").should("have.attr", "href", "/users?cursor=eyJpZCI6MX0")
+      cy.contains("a", "Next").should("have.attr", "href", "/users?cursor=eyJpZCI6MTB9")
     })
   })
 

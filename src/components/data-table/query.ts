@@ -7,6 +7,7 @@ export interface DataTableState {
   filters: FilterValues
   search: string
   page: string | number | null
+  cursor: string | null
 }
 
 export interface DataTableQueryOptions {
@@ -17,6 +18,7 @@ export interface DataTableQueryOptions {
   sortParam?: string
   filterParam?: string
   pageParam?: string
+  cursorParam?: string
 }
 
 const defaults = {
@@ -24,6 +26,7 @@ const defaults = {
   sortParam: "sort",
   filterParam: "filter",
   pageParam: "page",
+  cursorParam: "cursor",
 }
 
 /**
@@ -34,7 +37,10 @@ export function toQuery(
   state: Partial<DataTableState>,
   options: DataTableQueryOptions = {},
 ): Record<string, any> {
-  const { searchKey, sortParam, filterParam, pageParam } = { ...defaults, ...options }
+  const { searchKey, sortParam, filterParam, pageParam, cursorParam } = {
+    ...defaults,
+    ...options,
+  }
 
   const filter = Object.fromEntries(
     Object.entries({ ...state.filters, [searchKey]: state.search })
@@ -51,6 +57,7 @@ export function toQuery(
       : {}),
     ...(Object.keys(filter).length > 0 ? { [filterParam]: filter } : {}),
     ...(state.page ? { [pageParam]: state.page } : {}),
+    ...(state.cursor ? { [cursorParam]: state.cursor } : {}),
   }
 }
 
@@ -78,7 +85,10 @@ export function fromQuery(
   query: Record<string, unknown> | URLSearchParams | string,
   options: DataTableQueryOptions = {},
 ): DataTableState {
-  const { searchKey, sortParam, filterParam, pageParam } = { ...defaults, ...options }
+  const { searchKey, sortParam, filterParam, pageParam, cursorParam } = {
+    ...defaults,
+    ...options,
+  }
   const params =
     typeof query === "string" || query instanceof URLSearchParams
       ? parseSearchParams(new URLSearchParams(query))
@@ -113,5 +123,6 @@ export function fromQuery(
     filters,
     search: typeof search === "string" ? search : "",
     page: (params[pageParam] as string | number | undefined) ?? null,
+    cursor: typeof params[cursorParam] === "string" ? (params[cursorParam] as string) : null,
   }
 }

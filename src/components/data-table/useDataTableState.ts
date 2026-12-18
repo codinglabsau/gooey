@@ -18,21 +18,31 @@ export interface UseDataTableStateReturn {
   sort: WritableComputedRef<DataTableSort | null>
   filters: WritableComputedRef<FilterValues>
   search: WritableComputedRef<string>
+  page: WritableComputedRef<string | number | null>
+  cursor: WritableComputedRef<string | null>
   state: Readonly<DataTableState>
 }
 
 /**
- * Holds a server-driven table's sort, filters, search and page, independent of how the
- * request is made. Filter and search changes return to the first page; sort changes keep it.
+ * Holds a server-driven table's sort, filters, search and page or cursor, independent of how
+ * the request is made. Filter and search changes return to the first page; sort changes keep
+ * the page but drop the cursor, since a cursor only holds for the order it was made in.
  */
 export function useDataTableState(options: UseDataTableStateOptions): UseDataTableStateReturn {
-  const state = reactive<DataTableState>({ sort: null, filters: {}, search: "", page: null })
+  const state = reactive<DataTableState>({
+    sort: null,
+    filters: {},
+    search: "",
+    page: null,
+    cursor: null,
+  })
 
   const sync = (applied: Partial<DataTableState>) => {
     state.sort = applied.sort ?? null
     state.filters = applied.filters ?? {}
     state.search = applied.search ?? ""
     state.page = applied.page ?? null
+    state.cursor = applied.cursor ?? null
   }
 
   watch(options.state, sync, { immediate: true, deep: true })
@@ -56,6 +66,7 @@ export function useDataTableState(options: UseDataTableStateOptions): UseDataTab
     get: () => state.sort,
     set: (value: DataTableSort | null) => {
       state.sort = value
+      state.cursor = null
       changed()
     },
   })
@@ -65,6 +76,7 @@ export function useDataTableState(options: UseDataTableStateOptions): UseDataTab
     set: (value: FilterValues) => {
       state.filters = value
       state.page = null
+      state.cursor = null
       changed()
     },
   })
@@ -74,9 +86,28 @@ export function useDataTableState(options: UseDataTableStateOptions): UseDataTab
     set: (value: string) => {
       state.search = value
       state.page = null
+      state.cursor = null
       changed()
     },
   })
 
-  return { sort, filters, search, state }
+  const page = computed({
+    get: () => state.page,
+    set: (value: string | number | null) => {
+      state.page = value
+      state.cursor = null
+      changed()
+    },
+  })
+
+  const cursor = computed({
+    get: () => state.cursor,
+    set: (value: string | null) => {
+      state.cursor = value
+      state.page = null
+      changed()
+    },
+  })
+
+  return { sort, filters, search, page, cursor, state }
 }
