@@ -14,7 +14,9 @@ export * from "@/composables"
 
 // custom components
 export * from "@/components/confirm-dialog"
+export * from "@/components/data-table"
 export * from "@/components/email"
+export * from "@/components/filter-bar"
 export * from "@/components/laravel-paginator"
 export * from "@/components/layout"
 export * from "@/components/flasher"

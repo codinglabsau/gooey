@@ -33,6 +33,7 @@ import {
   Command,
   ConfirmDialog,
   ContextMenu,
+  DataTable,
   DatePicker,
   Dialog,
   Drawer,
@@ -40,6 +41,7 @@ import {
   Email,
   Empty,
   Field,
+  FilterBar,
   Flasher,
   Form,
   Heading,
@@ -322,6 +324,12 @@ const routes = [
         meta: { layout: ComponentLayout, shadcn: true, title: "Checkbox" },
       },
       {
+        name: "Data Table",
+        path: "/components/data-table",
+        component: DataTable,
+        meta: { layout: ComponentLayout, title: "Data Table" },
+      },
+      {
         name: "Date Picker",
         path: "/components/date-picker",
         component: DatePicker,
@@ -338,6 +346,12 @@ const routes = [
         path: "/components/field",
         component: Field,
         meta: { layout: ComponentLayout, shadcn: true, title: "Field" },
+      },
+      {
+        name: "Filter Bar",
+        path: "/components/filter-bar",
+        component: FilterBar,
+        meta: { layout: ComponentLayout, title: "Filter Bar" },
       },
       {
         name: "Form",
