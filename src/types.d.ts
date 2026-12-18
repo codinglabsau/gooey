@@ -28,6 +28,21 @@ declare global {
     data: T[]
   }
 
+  interface SimplePaginatorMeta {
+    current_page: number
+    first_page_url: string
+    from: number | null
+    next_page_url: string | null
+    path: string
+    per_page: number
+    prev_page_url: string | null
+    to: number | null
+  }
+
+  interface SimplePaginator<T> extends SimplePaginatorMeta {
+    data: T[]
+  }
+
   interface CursorPaginatorMeta {
     path: string
     per_page: number

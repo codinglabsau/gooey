@@ -8,9 +8,20 @@ import { type ComponentProp } from "@app/types/globals"
 const componentProps: ComponentProp[] = [
   {
     name: "paginator",
-    type: ["Paginator<T>", "CursorPaginatorResponse<T>"],
+    type: ["Paginator<T>", "SimplePaginator<T>", "CursorPaginatorResponse<T>"],
     description:
-      "A Laravel paginated response. Accepts both LengthAwarePaginator and CursorPaginator JSON shapes. The component auto-detects which type was provided.",
+      "A Laravel paginated response from paginate(), simplePaginate() or cursorPaginate(). The component detects which one it is: numbered pages when there is a total, Previous and Next otherwise.",
+  },
+  {
+    name: "page",
+    type: "string | number | null",
+    description:
+      "Bind with v-model:page to get buttons that emit the chosen page instead of links, for tables that fetch their own data.",
+  },
+  {
+    name: "cursor",
+    type: "string | null",
+    description: "Bind with v-model:cursor for cursorPaginate() responses, alongside v-model:page.",
   },
 ]
 

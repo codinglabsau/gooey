@@ -2,10 +2,15 @@
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-vue-next"
 import { buttonVariants } from "@/components/button"
 import { cn } from "@/lib/utils"
-import GooeyLink from "@/components/gooey-link/GooeyLink.vue"
+import PaginatorControl from "./PaginatorControl.vue"
 
-defineProps<{
+const props = defineProps<{
   paginator: Paginator<unknown>
+  controlled?: boolean
+}>()
+
+const emit = defineEmits<{
+  page: [page: number]
 }>()
 </script>
 
@@ -24,9 +29,9 @@ defineProps<{
     </p>
 
     <div class="flex items-center gap-1">
-      <component
-        :is="paginator.prev_page_url ? GooeyLink : 'span'"
-        :href="paginator.prev_page_url ?? undefined"
+      <PaginatorControl
+        :url="paginator.prev_page_url"
+        :controlled="props.controlled"
         :class="
           cn(
             buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
@@ -34,9 +39,10 @@ defineProps<{
           )
         "
         aria-label="Previous page"
+        @navigate="emit('page', paginator.current_page - 1)"
       >
         <ChevronLeftIcon class="size-4" />
-      </component>
+      </PaginatorControl>
 
       <template v-for="(link, index) in paginator.links" :key="index">
         <!-- Skip the first and last entries (Laravel's built-in prev/next labels) -->
@@ -50,10 +56,10 @@ defineProps<{
             <MoreHorizontalIcon class="size-4" />
           </span>
 
-          <component
-            :is="link.url ? GooeyLink : 'span'"
+          <PaginatorControl
             v-else
-            :href="link.url ?? undefined"
+            :url="link.url"
+            :controlled="props.controlled"
             :class="
               cn(
                 buttonVariants({ variant: link.active ? 'outline' : 'ghost', size: 'icon-sm' }),
@@ -61,15 +67,16 @@ defineProps<{
               )
             "
             :aria-current="link.active ? 'page' : undefined"
+            @navigate="emit('page', Number(link.label))"
           >
             {{ link.label }}
-          </component>
+          </PaginatorControl>
         </template>
       </template>
 
-      <component
-        :is="paginator.next_page_url ? GooeyLink : 'span'"
-        :href="paginator.next_page_url ?? undefined"
+      <PaginatorControl
+        :url="paginator.next_page_url"
+        :controlled="props.controlled"
         :class="
           cn(
             buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
@@ -77,9 +84,10 @@ defineProps<{
           )
         "
         aria-label="Next page"
+        @navigate="emit('page', paginator.current_page + 1)"
       >
         <ChevronRightIcon class="size-4" />
-      </component>
+      </PaginatorControl>
     </div>
   </nav>
 </template>
