@@ -32,7 +32,7 @@ const { searchDraft, submitSearch, loading, searchPlaceholder, text } = injectFi
       @submit="submitSearch"
     />
 
-    <Button v-if="props.button" size="sm" @click="submitSearch">
+    <Button v-if="props.button" size="sm" class="hidden sm:inline-flex" @click="submitSearch">
       {{ text.search }}
     </Button>
   </div>
